@@ -13,6 +13,7 @@ import Profile from './pages/App/Profile';
 import Cart from './pages/App/Cart';
 import Wishlist from './pages/App/Wishlist';
 import Schemes from './pages/App/Schemes';
+import SchemeJoining from './pages/App/SchemeJoining';
 import Offers from './pages/App/Offers';
 import ProductDetail from './pages/App/ProductDetail';
 import Toast from './components/Toast';
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="/cart" element={<Protected><Cart /></Protected>} />
           <Route path="/wishlist" element={<Protected><Wishlist /></Protected>} />
           <Route path="/schemes" element={<Protected><Schemes /></Protected>} />
+          <Route path="/schemes/:id/join" element={<Protected><SchemeJoining /></Protected>} />
           <Route path="/offers" element={<Protected><Offers /></Protected>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

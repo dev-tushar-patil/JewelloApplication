@@ -291,35 +291,6 @@
 .search-suggest small { display: block; color: var(--muted); font-size: 12px; }
 .search-suggest b { font-size: 14px; color: var(--plum-800); font-weight: 600; }
 
-/* ================= Gold rate ================= */
-.gold-rate {
-  display: flex; align-items: center; gap: 10px;
-  width: 100%;
-  min-height: 52px;
-  padding: 10px 14px;
-  border: 0;
-  border-radius: var(--r-md);
-  background: linear-gradient(90deg, #ece0f8, #e3d2f3);
-  color: var(--plum-900);
-  text-align: left;
-  font-size: 15px;
-}
-.gold-rate-ico { color: var(--plum-700); flex: none; }
-.gold-rate-label { font-weight: 500; flex: none; }
-.gold-rate-vals { flex: 1; display: flex; align-items: center; justify-content: space-evenly; gap: 6px; white-space: nowrap; }
-.gold-rate-vals b { font-weight: 600; }
-.gold-rate-vals i { font-style: normal; color: var(--plum-400); }
-.gold-rate-arrow { flex: none; color: var(--plum-700); }
-@media (max-width: 440px) {
-  .gold-rate { gap: 8px; padding: 8px 10px 8px 12px; }
-  .gold-rate-label { max-width: 72px; font-size: 13px; line-height: 1.15; }
-  .gold-rate-vals { font-size: 14px; }
-}
-@media (max-width: 350px) {
-  .gold-rate-vals { flex-direction: column; align-items: flex-start; gap: 0; }
-  .gold-rate-vals i { display: none; }
-}
-
 /* ================= Slider ================= */
 .slider { position: relative; overflow: hidden; border-radius: var(--r-lg); touch-action: pan-y; }
 .slider-track { display: flex; transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1); }

@@ -1,8 +1,12 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, TrendingUp, ShieldCheck, BadgeCheck, RefreshCcw, Truck } from 'lucide-react';
 import Layout from '../../components/Layout';
 import SearchBar from '../../components/SearchBar';
-import GoldRate from '../../components/GoldRate';
+import GoldRateTicker from '../../components/GoldRateTicker';
+import SchemeCard from '../../components/SchemeCard';
+import SchemeBenefitsModal from '../../components/SchemeBenefitsModal';
+import { schemes } from '../../data/schemes';
 import BannerSlider from '../../components/BannerSlider';
 import QuickAccess from '../../components/QuickAccess';
 import FeaturedCollections from '../../components/FeaturedCollections';
@@ -12,7 +16,8 @@ import { ProductRail } from '../../components/ProductCard';
 import { GoldBars } from '../../components/Illustrations';
 import { byTag, formatINR } from '../../data/products';
 import { offers } from '../../data/banners';
-import { occasions, goldRates } from '../../data/categories';
+import { occasions } from '../../data/categories';
+import { goldRates } from '../../data/goldRates';
 import { useApp } from '../../context/AppContext';
 
 function Greeting() {
@@ -92,16 +97,26 @@ const promises = [
 ];
 
 export default function Home() {
+  const [benefitsFor, setBenefitsFor] = useState(null);
   return (
     <Layout chat>
       <div className="home">
         <Greeting />
         <SearchBar />
-        <GoldRate />
+        <GoldRateTicker />
         <BannerSlider />
         <QuickAccess />
         <FeaturedCollections />
         <SavingSchemeBanner />
+
+        <section className="section">
+          <SectionHeader title="Our Saving Schemes" subtitle="Save monthly, earn a jeweller bonus" to="/schemes" />
+          <div className="hscroll hscroll-schemes">
+            {schemes.map((s) => (
+              <SchemeCard key={s.id} scheme={s} onShowBenefits={setBenefitsFor} compact />
+            ))}
+          </div>
+        </section>
 
         <section className="section">
           <SectionHeader title="Trending Jewellery" subtitle="Most loved this week" to="/catalogue?tag=trending" />
@@ -141,6 +156,7 @@ export default function Home() {
           <p>Crafted with love · Since 1998</p>
         </footer>
       </div>
+      <SchemeBenefitsModal scheme={benefitsFor} onClose={() => setBenefitsFor(null)} />
     </Layout>
   );
 }

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { TrendingUp, ShieldCheck, Lock, Vault } from 'lucide-react';
 import Layout from '../../components/Layout';
 import { GoldBars } from '../../components/Illustrations';
-import { goldRates } from '../../data/categories';
+import { goldRates } from '../../data/goldRates';
 import { formatINR } from '../../data/products';
 import { useApp } from '../../context/AppContext';
 

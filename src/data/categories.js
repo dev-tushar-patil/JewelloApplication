@@ -16,11 +16,3 @@ export const occasions = [
   { id: 'daily', name: 'Daily Wear', note: 'Light & lovely', image: img.lifestylePendant },
 ];
 
-export const goldRates = {
-  updated: 'Today, 10:30 AM',
-  k24: 6340,
-  k22: 5810,
-  k18: 4755,
-  silver: 92,
-  change24: +0.8,
-};

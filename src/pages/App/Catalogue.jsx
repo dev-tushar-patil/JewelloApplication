@@ -3,8 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal } from 'lucide-react';
 import Layout from '../../components/Layout';
 import SearchBar from '../../components/SearchBar';
-import ProductCard from '../../components/ProductCard';
-import { products } from '../../data/products';
+import CatalogueProductCard from '../../components/CatalogueProductCard';
+import { catalogueProducts } from '../../data/catalogueProducts';
 import { categories } from '../../data/categories';
 
 const sorts = {
@@ -25,10 +25,10 @@ export default function Catalogue() {
 
   const list = useMemo(() => {
     const t = q.trim().toLowerCase();
-    return products
+    return [...catalogueProducts]
       .filter((p) => cat === 'all' || p.category === cat)
       .filter((p) => !tag || p.tags.includes(tag))
-      .filter((p) => !t || `${p.name} ${p.category} ${p.metal}`.toLowerCase().includes(t))
+      .filter((p) => !t || `${p.name} ${p.category} ${p.metal} ${p.desc}`.toLowerCase().includes(t))
       .sort(sorts[sort].fn);
   }, [cat, tag, q, sort]);
 
@@ -59,8 +59,8 @@ export default function Catalogue() {
           </label>
         </div>
         {list.length ? (
-          <div className="product-grid">
-            {list.map((p) => <ProductCard key={p.id} product={p} />)}
+          <div className="cat-grid">
+            {list.map((p) => <CatalogueProductCard key={p.id} product={p} />)}
           </div>
         ) : (
           <div className="empty">

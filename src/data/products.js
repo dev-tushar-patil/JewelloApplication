@@ -1,4 +1,5 @@
 import { img } from './images';
+import { catalogueProducts } from './catalogueProducts';
 
 /** Mock catalogue — prices in INR. */
 export const products = [
@@ -31,22 +32,18 @@ export const products = [
 ];
 
 export const byTag = (tag) => products.filter((p) => p.tags.includes(tag));
-export const findProduct = (id) => products.find((p) => p.id === id);
+/** Every purchasable item: homepage product shots + catalogue model shots. */
+export const allProducts = [...products, ...catalogueProducts];
+export const findProduct = (id) => allProducts.find((p) => p.id === id);
 
 export const formatINR = (n) =>
   '₹' + Math.round(n).toLocaleString('en-IN');
 
-export const schemes = [
-  { id: 's12', months: 12, monthly: 5000, bonus: 'Last instalment on us', highlight: 'Most popular' },
-  { id: 's24', months: 24, monthly: 5000, bonus: '75% off making charges' },
-  { id: 's36', months: 36, monthly: 5000, bonus: '100% off making charges' },
-];
-
 export const transactions = [
-  { id: 't1', type: 'gold-buy', title: 'Digital Gold purchase', sub: '0.789 g · 24K', amount: -5000, date: '08 Dec 2026', status: 'Success' },
-  { id: 't2', type: 'scheme', title: 'Scheme instalment 7/12', sub: 'Swarna 12 Month Plan', amount: -5000, date: '05 Dec 2026', status: 'Success' },
+  { id: 't1', type: 'gold-buy', title: 'Digital Gold purchase', sub: '0.405 g · 24K', amount: -5000, date: '08 Dec 2026', status: 'Success' },
+  { id: 't2', type: 'scheme', title: 'Scheme instalment 7/12', sub: 'Jewello Gold Scheme', amount: -1000, date: '05 Dec 2026', status: 'Success' },
   { id: 't3', type: 'order', title: 'Twisted Gold Hoops', sub: 'Order #JW20481', amount: -41800, date: '28 Nov 2026', status: 'Delivered' },
-  { id: 't4', type: 'gold-sell', title: 'Digital Gold sold', sub: '0.250 g · 24K', amount: 1562, date: '19 Nov 2026', status: 'Success' },
-  { id: 't5', type: 'scheme', title: 'Scheme instalment 6/12', sub: 'Swarna 12 Month Plan', amount: -5000, date: '05 Nov 2026', status: 'Success' },
-  { id: 't6', type: 'gold-buy', title: 'Digital Gold purchase', sub: '0.322 g · 24K', amount: -2000, date: '29 Oct 2026', status: 'Success' },
+  { id: 't4', type: 'gold-sell', title: 'Digital Gold sold', sub: '0.250 g · 24K', amount: 2910, date: '19 Nov 2026', status: 'Success' },
+  { id: 't5', type: 'scheme', title: 'Scheme instalment 6/12', sub: 'Jewello Gold Scheme', amount: -1000, date: '05 Nov 2026', status: 'Success' },
+  { id: 't6', type: 'gold-buy', title: 'Digital Gold purchase', sub: '0.162 g · 24K', amount: -2000, date: '29 Oct 2026', status: 'Success' },
 ];

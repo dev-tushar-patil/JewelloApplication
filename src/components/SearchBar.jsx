@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Mic, Camera } from 'lucide-react';
-import { products, formatINR } from '../data/products';
+import { allProducts, formatINR } from '../data/products';
 import { useApp } from '../context/AppContext';
 
 export default function SearchBar({ initial = '', onSearch }) {
@@ -13,7 +13,7 @@ export default function SearchBar({ initial = '', onSearch }) {
   const suggestions = useMemo(() => {
     const t = q.trim().toLowerCase();
     if (!t || onSearch) return [];
-    return products
+    return allProducts
       .filter((p) => p.name.toLowerCase().includes(t) || p.category.includes(t) || p.metal.toLowerCase().includes(t))
       .slice(0, 5);
   }, [q, onSearch]);

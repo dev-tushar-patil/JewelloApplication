@@ -2,7 +2,9 @@ import { Navigate, useParams } from 'react-router-dom';
 import { Heart, Star, ShieldCheck, RefreshCcw, Truck, Share2 } from 'lucide-react';
 import Layout from '../../components/Layout';
 import { ProductRail } from '../../components/ProductCard';
-import { findProduct, formatINR, products } from '../../data/products';
+import { findProduct, formatINR } from '../../data/products';
+import { catalogueProducts } from '../../data/catalogueProducts';
+import ProductBadge from '../../components/ProductBadge';
 import { useApp } from '../../context/AppContext';
 
 export default function ProductDetail() {
@@ -11,7 +13,7 @@ export default function ProductDetail() {
   const { wishlist, toggleWishlist, addToCart, notify } = useApp();
   if (!p) return <Navigate to="/catalogue" replace />;
   const liked = wishlist.includes(p.id);
-  const similar = products.filter((x) => x.category === p.category && x.id !== p.id);
+  const similar = catalogueProducts.filter((x) => x.category === p.category && x.id !== p.id);
 
   return (
     <Layout
@@ -26,6 +28,7 @@ export default function ProductDetail() {
       <div className="page pdp">
         <div className="pdp-img">
           <img src={p.image} alt={p.name} />
+          {p.badge && <ProductBadge type={p.badge} />}
           <button type="button" className={`wish-btn ${liked ? 'liked' : ''}`} aria-pressed={liked} aria-label="Wishlist" onClick={() => toggleWishlist(p.id)}>
             <Heart size={20} fill={liked ? 'currentColor' : 'none'} />
           </button>
@@ -39,6 +42,7 @@ export default function ProductDetail() {
             {p.mrp && <s>{formatINR(p.mrp)}</s>}
             <small>Incl. of all taxes</small>
           </div>
+          {p.desc && <p className="pdp-lead">{p.desc}.</p>}
           <p className="pdp-desc">
             Handcrafted by our master karigars, this piece is BIS hallmarked and comes with a certificate of
             authenticity and Jwello&apos;s lifetime exchange promise.
