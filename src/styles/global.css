@@ -1,0 +1,110 @@
+:root {
+  --plum-950: #2a0a40;
+  --plum-900: #34104f;
+  --plum-800: #451565;
+  --plum-700: #5a1f80;
+  --plum-600: #6e2c96;
+  --plum-500: #8a4bb3;
+  --plum-400: #a77ccb;
+  --lav-300: #d9c6ec;
+  --lav-200: #e8dcf5;
+  --lav-150: #efe5f9;
+  --lav-100: #f4edfb;
+  --lav-50: #faf6fd;
+  --white: #ffffff;
+  --ink: #2b2433;
+  --muted: #6c6276;
+  --soft: #9a8fa6;
+  --gold-500: #d9a12a;
+  --gold-300: #f4d58a;
+  --success: #2f8f5b;
+  --danger: #c0392b;
+
+  --grad-primary: linear-gradient(135deg, #7b37a8 0%, #5a1f80 55%, #4a1769 100%);
+  --grad-soft: linear-gradient(135deg, #f3eafb 0%, #e6d6f4 100%);
+
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(74, 23, 105, 0.06);
+  --shadow-md: 0 8px 24px rgba(74, 23, 105, 0.09);
+  --shadow-lg: 0 18px 40px rgba(74, 23, 105, 0.16);
+
+  --font-sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+  --shell-w: min(100vw, 480px);
+  --gutter: 16px;
+  --nav-h: 68px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--lav-50);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+input, select { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+
+:focus-visible { outline: 2px solid var(--plum-500); outline-offset: 2px; }
+
+/* ---------- App shell: full-width on phones, centred "device" on larger screens ---------- */
+.app-stage { min-height: 100dvh; }
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--lav-50);
+}
+
+@media (min-width: 560px) {
+  body {
+    background:
+      radial-gradient(1200px 600px at 10% 0%, #efe3fa 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 100%, #ead9f7 0%, transparent 55%),
+      #f6f0fb;
+  }
+  .app-shell {
+    box-shadow: 0 0 0 1px rgba(90, 31, 128, 0.06), 0 30px 80px rgba(74, 23, 105, 0.14);
+  }
+}
+
+/* Fixed layers align with the shell, not the viewport */
+.fixed-in-shell {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--shell-w);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
