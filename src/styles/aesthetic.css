@@ -264,3 +264,77 @@ body { background: var(--lav-50); }
   .diamond-fill { animation: none; transform: translateY(40px); }
   .diamond-svg, .diamond-wave, .diamond-shine { animation: none; }
 }
+
+/* =====================================================================
+   v4 refinements
+   ===================================================================== */
+
+/* ---------- Welcome: full-bleed editorial photograph ---------- */
+.onb-hero { justify-content: flex-start; background: #f7f2fd; }
+.onb > .hero-photo {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 58% 62%;
+  animation: hero-drift 18s ease-in-out infinite alternate;
+}
+/* soft lavender wash so the white studio shot sits inside the Jwello palette */
+.hero-photo::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(160deg, rgba(222, 204, 246, 0.42) 0%, rgba(236, 224, 250, 0.22) 45%, rgba(214, 194, 242, 0.38) 100%);
+  mix-blend-mode: multiply;
+}
+/* fade into the background behind the brand (top) and the actions (bottom) */
+.hero-photo::after {
+  content: ''; position: absolute; inset: 0; z-index: 2;
+  background:
+    linear-gradient(180deg,
+      rgba(249, 245, 255, 0.94) 0%,
+      rgba(249, 245, 255, 0.72) 20%,
+      rgba(249, 245, 255, 0) 38%,
+      rgba(246, 240, 254, 0) 66%,
+      rgba(246, 240, 254, 0.82) 84%,
+      #f5effd 100%);
+}
+@keyframes hero-drift { from { transform: scale(1.02); } to { transform: scale(1.08) translateY(-1%); } }
+
+.onb > .hero-skip {
+  position: absolute; z-index: 3;
+  top: calc(env(safe-area-inset-top, 0px) + 14px); right: 14px;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 8px 12px;
+  border: 0; border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font-size: 16px; font-weight: 600; color: var(--plum-900);
+}
+.hero-brand { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.onb-hero .onb-tagline { font-size: 22px; max-width: 300px; text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9); }
+.onb-hero .onb-bottom { gap: 22px; }
+.onb-hero .btn-primary { box-shadow: 0 14px 30px rgba(90, 31, 128, 0.3); }
+.onb-hero .dot:not(.active) { background: rgba(140, 90, 190, 0.3); }
+
+/* ---------- Onboarding swipe + directional slide ---------- */
+.onb-swipe { touch-action: pan-y; }
+.onb.onb-in-next { animation: onb-in-next 0.38s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+.onb.onb-in-prev { animation: onb-in-prev 0.38s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+@keyframes onb-in-next { from { opacity: 0.2; transform: translateX(56px); } to { opacity: 1; transform: none; } }
+@keyframes onb-in-prev { from { opacity: 0.2; transform: translateX(-56px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Slimmer search bar (height only; width unchanged) ---------- */
+.search { height: 46px; }
+.home .search { height: 44px; }
+.search-act { width: 34px; height: 34px; }
+.search-div { height: 20px; }
+
+/* ---------- Slimmer gold-rate ticker (height only) ---------- */
+.ticker { height: 44px; }
+.ticker-rupee { width: 32px; height: 32px; margin-left: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo img, .onb.onb-in-next, .onb.onb-in-prev { animation: none; }
+}

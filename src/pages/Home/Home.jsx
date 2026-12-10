@@ -10,7 +10,6 @@ import { schemes } from '../../data/schemes';
 import BannerSlider from '../../components/BannerSlider';
 import QuickAccess from '../../components/QuickAccess';
 import FeaturedCollections from '../../components/FeaturedCollections';
-import SavingSchemeBanner from '../../components/SavingSchemeBanner';
 import SectionHeader from '../../components/SectionHeader';
 import OccasionCard from '../../components/OccasionCard';
 import { ProductRail } from '../../components/ProductCard';
@@ -100,7 +99,6 @@ export default function Home() {
         <BannerSlider />
         <QuickAccess />
         <FeaturedCollections />
-        <SavingSchemeBanner />
 
         <section className="section">
           <SectionHeader title="Our Saving Schemes" subtitle="Save monthly, earn a jeweller bonus" to="/schemes" />

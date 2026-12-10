@@ -1,12 +1,14 @@
 import { ChevronRight } from 'lucide-react';
 import Logo from '../../components/Logo';
 import { GoldBars } from '../../components/Illustrations';
-import { Dots, SkipLink, StepNav } from './OnboardingParts';
+import { Dots, SkipLink, StepNav, useSlideClass, useSwipeNav } from './OnboardingParts';
 import { img } from '../../data/images';
 
 export default function DigitalGold() {
+  const swipe = useSwipeNav({ prev: '/intro/schemes', next: '/login' });
+  const slide = useSlideClass();
   return (
-    <main className="onb">
+    <main className={`onb onb-swipe ${slide}`} {...swipe}>
       <div className="onb-skip-row"><SkipLink /></div>
       <header className="onb-top onb-top-center">
         <Logo size="md" />
