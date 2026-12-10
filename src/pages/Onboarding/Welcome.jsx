@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Logo from '../../components/Logo';
 import { Dots, useSlideClass, useStepNavigate, useSwipeNav } from './OnboardingParts';
-import heroImage from '../../assets/images/aesthetic/hero-rose-set.jpg';
+import heroImage from '../../assets/images/onboarding/welcome-bangles.jpg';
 
 export default function Welcome() {
   const navigate = useNavigate();
@@ -12,9 +12,9 @@ export default function Welcome() {
 
   return (
     <main className={`onb onb-welcome onb-hero onb-swipe ${slide}`} {...swipe}>
-      {/* Full-bleed editorial photograph, blended into the lavender-white background */}
+      {/* Full-bleed hero from the client's reference artwork (gold floral bangles on marble and lavender silk) */}
       <div className="hero-photo" aria-hidden="true">
-        <img src={heroImage} alt="" width="1100" height="1649" fetchpriority="high" />
+        <img src={heroImage} alt="" width="941" height="1672" fetchpriority="high" />
       </div>
 
       <button type="button" className="hero-skip" onClick={() => navigate('/login')}>

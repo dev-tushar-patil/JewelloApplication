@@ -9,14 +9,15 @@
  * with a call to a real authentication service.
  */
 export const DEMO_CREDENTIALS = {
-  username: 'Tushar Patil',
-  password: '9011059088',
+  username: 'Tushar',
+  mobile: '9011059088',
 };
 
-export function verifyDemoLogin(username, password) {
+/** Demo sign-in: username (case-insensitive) + 10-digit mobile number. */
+export function verifyDemoLogin(username, mobile) {
   const u = username.trim().replace(/\s+/g, ' ').toLowerCase();
   return (
     u === DEMO_CREDENTIALS.username.toLowerCase() &&
-    password.trim() === DEMO_CREDENTIALS.password
+    mobile.replace(/\D/g, '') === DEMO_CREDENTIALS.mobile
   );
 }

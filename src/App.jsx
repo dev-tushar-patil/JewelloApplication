@@ -7,7 +7,7 @@ import DigitalGold from './pages/Onboarding/DigitalGold';
 import Login from './pages/Onboarding/Login';
 import Home from './pages/Home/Home';
 import Catalogue from './pages/App/Catalogue';
-import DigitalGoldPage from './pages/App/DigitalGoldPage';
+import DigitalMetalPage from './pages/App/DigitalMetalPage';
 import Transactions from './pages/App/Transactions';
 import Profile from './pages/App/Profile';
 import Cart from './pages/App/Cart';
@@ -49,7 +49,8 @@ export default function App() {
           <Route path="/home" element={<Protected><Home /></Protected>} />
           <Route path="/catalogue" element={<Protected><Catalogue /></Protected>} />
           <Route path="/product/:id" element={<Protected><ProductDetail /></Protected>} />
-          <Route path="/digital-gold" element={<Protected><DigitalGoldPage /></Protected>} />
+          <Route path="/digital-gold" element={<Protected><DigitalMetalPage key="gold" metal="gold" /></Protected>} />
+          <Route path="/digital-silver" element={<Protected><DigitalMetalPage key="silver" metal="silver" /></Protected>} />
           <Route path="/transactions" element={<Protected><Transactions /></Protected>} />
           <Route path="/profile" element={<Protected><Profile /></Protected>} />
           <Route path="/cart" element={<Protected><Cart /></Protected>} />
