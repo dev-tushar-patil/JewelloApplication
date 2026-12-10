@@ -1,4 +1,5 @@
 import { img } from './images';
+import { aes } from './aestheticImages';
 
 /**
  * Saving schemes — illustrative demo values. Edit `monthly`, `months` and `bonus`;
@@ -13,7 +14,7 @@ export const schemes = [
     type: 'Cash',
     monthly: 1000,
     bonus: 1000,
-    image: img.necklaceTemple,
+    image: aes.mFineChain,
     tone: 'gold',
     highlight: 'Most Popular',
   },
@@ -25,7 +26,7 @@ export const schemes = [
     type: 'Cash',
     monthly: 1000,
     bonus: 2000,
-    image: img.braceletDiamond,
+    image: img.braceletTennis,
     tone: 'silver',
   },
   {
@@ -36,7 +37,7 @@ export const schemes = [
     type: 'Cash',
     monthly: 2000,
     bonus: 6000,
-    image: img.ringStack,
+    image: aes.bDiamondRings,
     tone: 'premium',
     highlight: 'Highest Bonus',
   },

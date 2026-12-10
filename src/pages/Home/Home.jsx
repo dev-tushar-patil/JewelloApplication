@@ -12,6 +12,7 @@ import QuickAccess from '../../components/QuickAccess';
 import FeaturedCollections from '../../components/FeaturedCollections';
 import SavingSchemeBanner from '../../components/SavingSchemeBanner';
 import SectionHeader from '../../components/SectionHeader';
+import OccasionCard from '../../components/OccasionCard';
 import { ProductRail } from '../../components/ProductCard';
 import { GoldBars } from '../../components/Illustrations';
 import { byTag, formatINR } from '../../data/products';
@@ -76,15 +77,7 @@ function DigitalGoldPromo() {
 function Occasions() {
   return (
     <div className="occasion-grid">
-      {occasions.map((o) => (
-        <Link key={o.id} to="/catalogue" className="occasion">
-          <img src={o.image} alt="" loading="lazy" />
-          <div className="occasion-copy">
-            <h3>{o.name}</h3>
-            <span>{o.note}</span>
-          </div>
-        </Link>
-      ))}
+      {occasions.map((o) => <OccasionCard key={o.id} occasion={o} />)}
     </div>
   );
 }
@@ -141,7 +134,7 @@ export default function Home() {
         <DigitalGoldPromo />
 
         <section className="section">
-          <SectionHeader title="Shop by Occasion" />
+          <SectionHeader title="Shop by Occasion" subtitle="Curated for every moment" to="/catalogue" />
           <Occasions />
         </section>
 

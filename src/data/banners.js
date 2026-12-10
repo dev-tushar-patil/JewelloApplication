@@ -1,29 +1,42 @@
-import { img } from './images';
+import { aes } from './aestheticImages';
 
+/** Homepage slider — editorial product photography on soft, light backgrounds. */
 export const banners = [
   {
     id: 'timeless',
+    eyebrow: 'The Everyday Edit',
     title: 'Timeless Jewellery for every occasion',
     text: 'Explore exclusive collections, savings schemes and more.',
     cta: 'Explore Now',
     to: '/catalogue',
-    image: img.ringPink,
+    image: aes.bHeartNecklace,
   },
   {
-    id: 'bridal',
-    title: 'The Bridal Edit, crafted in 22K gold',
-    text: 'Temple necklaces and heirloom sets for your big day.',
-    cta: 'Shop Bridal',
-    to: '/catalogue?cat=necklaces',
-    image: img.necklaceTemple,
-  },
-  {
-    id: 'diamond',
-    title: 'Flat 20% off on diamond making charges',
-    text: 'Certified solitaires and everyday sparkle. Limited period.',
-    cta: 'View Offer',
+    id: 'solitaire',
+    eyebrow: 'Diamond Atelier',
+    title: 'Solitaires, softly brilliant',
+    text: 'Certified diamonds in platinum and white gold.',
+    cta: 'Discover Rings',
     to: '/catalogue?cat=rings',
-    image: img.ringStack,
+    image: aes.bDiamondRings,
+  },
+  {
+    id: 'earrings',
+    eyebrow: 'New Season',
+    title: 'Sculpted gold earrings',
+    text: 'Polished forms designed to be worn every day.',
+    cta: 'Shop Earrings',
+    to: '/catalogue?cat=earrings',
+    image: aes.bGoldEarring,
+  },
+  {
+    id: 'bracelet',
+    eyebrow: 'Up to 20% off making',
+    title: 'Fine chains & bracelets',
+    text: 'Woven, twisted and featherlight — in 22K gold.',
+    cta: 'View Offer',
+    to: '/catalogue?cat=bracelets',
+    image: aes.bTwistBracelet,
   },
 ];
 
@@ -35,7 +48,7 @@ export const offers = [
     text: 'on making charges',
     code: 'GOLD25',
     tone: 'plum',
-    image: img.braceletChain,
+    image: aes.mBanglesWhite,
   },
   {
     id: 'o2',
@@ -44,7 +57,7 @@ export const offers = [
     text: 'on orders above ₹50,000',
     code: 'SPARKLE5',
     tone: 'lilac',
-    image: img.braceletDiamond,
+    image: aes.pDiamondBand,
   },
   {
     id: 'o3',
@@ -53,6 +66,6 @@ export const offers = [
     text: 'on the 12 month plan',
     code: 'SAVE12',
     tone: 'rose',
-    image: img.earringSapphire,
+    image: aes.heroMinimalSet,
   },
 ];

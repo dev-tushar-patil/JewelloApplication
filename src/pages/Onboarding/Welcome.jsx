@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Logo from '../../components/Logo';
 import { Dots } from './OnboardingParts';
-import { img } from '../../data/images';
+import { aes } from '../../data/aestheticImages';
 
 export default function Welcome() {
   const navigate = useNavigate();
@@ -19,15 +19,14 @@ export default function Welcome() {
 
       <div className="showcase">
         <div className="showcase-arch">
-          <img src={img.necklaceTemple} alt="22K gold temple necklace" />
+          <img
+            src={aes.heroMinimalSet}
+            alt="Delicate gold bar necklace, diamond studs and a ring on ivory silk"
+            width="800"
+            height="1000"
+          />
         </div>
         <div className="showcase-podium" />
-        <div className="showcase-mini showcase-mini-l">
-          <img src={img.earringBlue} alt="" />
-        </div>
-        <div className="showcase-mini showcase-mini-r">
-          <img src={img.ringPink} alt="" />
-        </div>
       </div>
 
       <footer className="onb-bottom">

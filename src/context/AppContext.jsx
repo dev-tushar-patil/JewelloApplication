@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 const AppContext = createContext(null);
-const STORE_KEY = 'jwello-demo-state-v1';
+const STORE_KEY = 'jwello-demo-state-v2';
 
 function load() {
   try {
@@ -16,11 +16,11 @@ const initial = load();
 export function AppProvider({ children }) {
   const [user, setUser] = useState(initial.user || null);
   const [onboarded, setOnboarded] = useState(!!initial.onboarded);
-  const [wishlist, setWishlist] = useState(initial.wishlist || ['p4', 'p13']);
+  const [wishlist, setWishlist] = useState(initial.wishlist || ['c11', 'c17']);
   const [cart, setCart] = useState(initial.cart || [
-    { id: 'p8', qty: 1 },
-    { id: 'p14', qty: 1 },
-    { id: 'p22', qty: 1 },
+    { id: 'c10', qty: 1 },
+    { id: 'c29', qty: 1 },
+    { id: 'c18', qty: 1 },
   ]);
   const [toast, setToast] = useState(null);
   const toastTimer = useRef();

@@ -47,6 +47,7 @@ export default function BannerSlider() {
         {banners.map((b, i) => (
           <article className="slide" key={b.id} aria-hidden={i !== index}>
             <div className="slide-copy">
+              {b.eyebrow && <span className="slide-eyebrow">{b.eyebrow}</span>}
               <h2>{b.title}</h2>
               <p>{b.text}</p>
               <button type="button" className="btn btn-primary btn-sm" tabIndex={i === index ? 0 : -1} onClick={() => navigate(b.to)}>
@@ -54,7 +55,7 @@ export default function BannerSlider() {
               </button>
             </div>
             <div className="slide-media">
-              <img src={b.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+              <img src={b.image} alt="" width="800" height="800" loading={i === 0 ? 'eager' : 'lazy'} />
             </div>
           </article>
         ))}

@@ -34,7 +34,7 @@ export default function ProductDetail() {
           </button>
         </div>
         <div className="pdp-info">
-          <span className="product-metal">{p.metal} · {p.weight}</span>
+          <span className="product-metal">{p.metal} · {p.weightText}</span>
           <h1>{p.name}</h1>
           <span className="product-rating"><Star size={14} fill="currentColor" /> {p.rating} · 120+ reviews</span>
           <div className="pdp-price">
